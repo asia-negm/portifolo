@@ -46,7 +46,7 @@
         trigger: '.assembly',
         pin,
         start: 'top top',
-        end: '+=180%',
+        end: '+=246.6%',
         scrub: 0.32,
         anticipatePin: 1,
         invalidateOnRefresh: true
@@ -82,7 +82,13 @@
       x: () => layout().whiteX -
         (layout().zoom / layout().scale) * layout().dx,
       duration: .27
-    }, .46);
+    }, .46)
+      // Phase 2: Zoom out to reveal the complete puzzle composition
+    .to(group, {
+      scale: 1,
+      x: 0,
+      duration: .27
+    }, .73);
 
     window.addEventListener('resize', () => {
       ScrollTrigger.refresh();
