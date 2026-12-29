@@ -13,4 +13,109 @@
 .section-three-content h2 em{font-weight:400;color:#c2a47a}
 .section-three-content>p{font:italic 16px/1.6 var(--serif);margin:22px 0;color:#bdb6ab}
 .section-three-note{position:absolute;left:8.2%;bottom:10%;font-size:8px;line-height:1.9;letter-spacing:.2em;color:#c2bdb3}
+/* Section 4 */
+.section-four {
+  position: relative;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+  background: var(--ivory);
+}
+
+.section-four-piece {
+  position: absolute;
+  top: 0;
+  left: 44%;
+  width: 92vw;
+  aspect-ratio: 1070 / 760;
+  transform: translateX(-50%);
+  overflow: visible;
+ 
+}
+
+.section-four-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 16px 24px rgba(32,30,27,.17));
+}
+
+.section-four-fill {
+  fill: var(--charcoal);
+}
+
+.section-four-outline {
+  fill: none;
+  stroke: #b99b70;
+  stroke-width: 1.35;
+  vector-effect: non-scaling-stroke;
+}
+
+.section-four-content {
+  position: absolute;
+  inset: 0;
+  -webkit-clip-path: url(#clip-section-four);
+  clip-path: url(#clip-section-four);
+  color: var(--paper);
+  padding: 8.1% 8.2%;
+  overflow: hidden;
+}
+
+.section-four-content h2 {
+  font: 400 clamp(43px, 6.6vw, 92px)/.99 var(--serif);
+  letter-spacing: -.05em;
+  margin: 12% 0 0;
+}
+
+.section-four-content h2 em {
+  font-weight: 400;
+  color: #c2a47a;
+}
+
+@media(max-width:760px) {
+  .section-four {
+    min-height: 700px;
+  }
+
+  .section-four-piece {
+    top: 0;
+    left: 50%;
+    width: 108vw;
+    aspect-ratio: 1070 / 1500;
+    transform: translateX(-50%);
+  }
+
+  .section-four-content {
+    padding: 13% 10%;
+  }
+
+  .section-four-content h2 {
+    font-size: clamp(43px, 11vw, 72px);
+    margin-top: 22%;
+  }
+}
+/* Section 3 & 4 Assembly */
+
+.becoming-assembly {
+  position: relative;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+}
+
+.becoming-pin {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.becoming-group {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
 @media(max-width:760px){.section-three{min-height:700px}.section-three-piece{top:0;left:50%;width:108vw;aspect-ratio:1070/1500;transform:translateX(-50%)}.section-three-content{padding:13% 10%}.section-three-content h2{font-size:clamp(43px,11vw,72px);margin-top:22%}.section-three-content>p{font-size:13px;margin:17px 0}.section-three-note{left:10%;bottom:12%;font-size:6px}}

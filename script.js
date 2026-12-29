@@ -95,3 +95,74 @@
     start();
   }
 })();
+
+
+(() => {
+  const startBecoming = () => {
+    if (!window.gsap || !window.ScrollTrigger) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const section = document.querySelector('.becoming-assembly');
+    const pin = document.querySelector('.becoming-pin');
+    const group = document.querySelector('.becoming-group');
+    const first = document.querySelector('.section-three-piece');
+    const second = document.querySelector('.section-four-piece');
+
+    if (!section || !pin || !group || !first || !second) return;
+
+    gsap.set(second, {
+      visibility: 'visible',
+      x: () => second.offsetWidth
+    });
+
+    gsap.set(group, {
+      scale: 1,
+      x: 0
+    });
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: section,
+        pin: pin,
+        start: 'top top',
+        end: '+=180%',
+        scrub: 0.32,
+        markers: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true
+      }
+    });
+
+   tl.to(first, {
+  scale: 0.55,
+  duration: 0.25
+}, 0.10)
+
+.set(second, {
+  visibility: 'visible',
+  x: () => window.innerWidth
+}, 0.35)
+
+    .to(second, {
+      x: 0,
+      duration: 0.35
+    }, 0.35)
+
+    .to(group, {
+      scale: 1.08,
+      duration: 0.25
+    }, 0.75);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startBecoming, {
+      once: true
+    });
+  } else {
+    startBecoming();
+  }
+})();
+
+
