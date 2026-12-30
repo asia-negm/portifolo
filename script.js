@@ -34,12 +34,17 @@
 
       return { scale, dx, startScale, startX, zoom, whiteX };
     };
-
-    gsap.set(first, {
-      scale: layout().startScale,
-      x: layout().startX
-    });
-
+gsap.set(first, {
+  xPercent: -50,
+  yPercent: -50,
+  scale: layout().startScale,
+  x: layout().startX
+});
+gsap.set(group, {
+  scale: 1,
+  x: 0,
+  y: 0
+});
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
@@ -60,6 +65,8 @@
     }, 0)
     .set(second, {
       visibility: 'visible',
+      xPercent: -50,
+yPercent: -50,
       x: () => layout().dx + innerWidth * .78,
       scale: () => layout().scale
     }, .16)
